@@ -34,8 +34,16 @@ const About = () => {
 							<p className="mt-1.5 text-ink-soft leading-relaxed"><strong className="text-ink font-semibold">FullStack Developer</strong> at Unihub Workshop.</p>
 						</li>
 						<li>
+							<strong className="block text-ink font-semibold">03/2026 - 05/2026</strong>
+							<p className="mt-1.5 text-ink-soft leading-relaxed"><strong className="text-ink font-semibold">DevOps Engineer</strong> at DevOps-YAS Pipeline.</p>
+						</li>
+						<li>
 							<strong className="block text-ink font-semibold">10/2025 - 01/2026</strong>
 							<p className="mt-1.5 text-ink-soft leading-relaxed"><strong className="text-ink font-semibold">FullStack Developer</strong> at Online Auction Platform.</p>
+						</li>
+						<li>
+							<strong className="block text-ink font-semibold">10/2025 - 12/2025</strong>
+							<p className="mt-1.5 text-ink-soft leading-relaxed"><strong className="text-ink font-semibold">Backend Developer</strong> at PetCareX Platform.</p>
 						</li>
 						<li>
 							<strong className="block text-ink font-semibold">10/2025 - 12/2025</strong>
@@ -49,7 +57,7 @@ const About = () => {
 					<ul className="mt-6 p-0 list-none grid gap-6">
 						<li>
 							<strong className="block text-ink font-semibold">Expected 12/2027</strong>
-							<p className="mt-1.5 text-ink-soft leading-relaxed"><strong className="text-ink font-semibold">Bachelor of Information Technology</strong><br/>University of Science, VNU-HCM (GPA: 3.65/4.00).</p>
+							<p className="mt-1.5 text-ink-soft leading-relaxed"><strong className="text-ink font-semibold">Bachelor of Information Technology</strong><br />University of Science, VNU-HCM (GPA: 3.65/4.00).</p>
 						</li>
 					</ul>
 				</article>
