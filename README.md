@@ -2,11 +2,6 @@
 
 A modern, responsive, and minimalist personal portfolio website designed to showcase my experience as a Fullstack Developer with a strong focus on backend architecture, system stability, and DevOps.
 
-![Portfolio Preview](./my-portfolio/public/vite.svg) *(Replace with actual screenshot)*
-
-## 🚀 Live Demo
-*(Insert Live Deployment Link Here)*
-
 ## ✨ Features
 - **Software Engineer Aesthetic**: Clean, dark-monochrome design with subtle teal accents and wide typography spacing.
 - **Utility-First Styling**: Built completely with Tailwind CSS v4 for maintainable and scalable styles.
