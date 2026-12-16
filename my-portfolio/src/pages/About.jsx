@@ -30,6 +30,10 @@ const About = () => {
 					<h2 className="m-0 font-display text-[1.5rem] text-ink">Experience Snapshot</h2>
 					<ul className="mt-6 p-0 list-none grid gap-6">
 						<li>
+							<strong className="block text-ink font-semibold">11/2026 - 12/2026</strong>
+							<p className="mt-1.5 text-ink-soft leading-relaxed"><strong className="text-ink font-semibold">FullStack Developer</strong> at ScamShield Ops.</p>
+						</li>
+						<li>
 							<strong className="block text-ink font-semibold">04/2026 - 05/2026</strong>
 							<p className="mt-1.5 text-ink-soft leading-relaxed"><strong className="text-ink font-semibold">FullStack Developer</strong> at Unihub Workshop.</p>
 						</li>
@@ -58,6 +62,16 @@ const About = () => {
 						<li>
 							<strong className="block text-ink font-semibold">Expected 12/2027</strong>
 							<p className="mt-1.5 text-ink-soft leading-relaxed"><strong className="text-ink font-semibold">Bachelor of Information Technology</strong><br />University of Science, VNU-HCM (GPA: 3.65/4.00).</p>
+						</li>
+					</ul>
+				</article>
+
+				<article className="border border-line rounded-2xl bg-surface p-6 md:p-8 shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-0.5 hover:border-line-hover">
+					<h2 className="m-0 font-display text-[1.5rem] text-ink">Awards</h2>
+					<ul className="mt-6 p-0 list-none grid gap-6">
+						<li>
+							<strong className="block text-ink font-semibold">12/2026</strong>
+							<p className="mt-1.5 text-ink-soft leading-relaxed"><strong className="text-ink font-semibold">Top 100, MoMo Tech Contest 2026 (Student Track)</strong><br />Team ZeroDayDreamers, with ScamShield Ops. Around 1,325 contestants in 600 teams took part.</p>
 						</li>
 					</ul>
 				</article>

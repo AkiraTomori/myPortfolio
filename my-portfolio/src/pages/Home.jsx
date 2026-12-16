@@ -18,7 +18,7 @@ const Home = () => {
 					</p>
 
 					<div className="mt-8 flex flex-wrap gap-4">
-						<a className="inline-flex items-center justify-center rounded-full px-6 py-3 font-semibold transition-all duration-300 bg-accent text-black hover:bg-accent-ink hover:-translate-y-0.5" href="mailto:ThaiMinhHuy1407@email.com">
+						<a className="inline-flex items-center justify-center rounded-full px-6 py-3 font-semibold transition-all duration-300 bg-accent text-black hover:bg-accent-ink hover:-translate-y-0.5" href="mailto:ThaiMinhHuy1407@gmail.com">
 							Download CV
 						</a>
 						<Link className="inline-flex items-center justify-center rounded-full px-6 py-3 font-semibold transition-all duration-300 text-ink border border-line hover:border-accent-ink hover:text-accent-ink" to="/projects">
