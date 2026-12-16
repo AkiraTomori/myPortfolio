@@ -49,6 +49,6 @@ A modern, responsive, and minimalist personal portfolio website designed to show
    Open your browser and navigate to `http://localhost:5173`.
 
 ## 📬 Contact
-- **Email**: [ThaiMinhHuy1407@email.com](mailto:ThaiMinhHuy1407@email.com)
+- **Email**: [ThaiMinhHuy1407@gmail.com](mailto:ThaiMinhHuy1407@gmail.com)
 - **LinkedIn**: [linkedin.com/in/huy-thai-minh-b0b9953b1](https://www.linkedin.com/in/huy-thai-minh-b0b9953b1/)
 - **GitHub**: [github.com/AkiraTomori](https://github.com/AkiraTomori)

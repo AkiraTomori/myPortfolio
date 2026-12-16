@@ -1,6 +1,25 @@
 const Projects = () => {
     const myProjects = [
         {
+            id: 6,
+            title: 'ScamShield Ops',
+            badge: 'Top 100 · MoMo Tech Contest 2026 (Student Track)',
+            period: '20/11/2026 - 11/12/2026 · Team ZeroDayDreamers',
+            desc: 'An AI-assisted anti-scam platform with two interfaces on one risk engine: ScamShield lets anyone paste a suspicious Vietnamese message and get a risk assessment with reasons, while FraudOps turns user reports into structured cases for fintech staff to review and decide.',
+            highlights: [
+                'Explainable verdicts: the LLM extracts signals and writes explanations, while tested rules in code set the risk level. Every signal is labelled as a code check or an AI judgement.',
+                'Privacy and safety: OTPs, passwords and card numbers are masked before storage or any LLM call, and suspicious URLs are checked for lookalike domains, punycode and shorteners without being opened.',
+                'FraudOps workspace: staff login, case queue, decisions with a required reason, related cases linked by shared indicators, and staff-confirmed indicators that feed back into the engine.',
+                'Measured on a small 26-case held-out set, run 3 times: 97% precision, 100% recall on clear scams, 4% false positives on legitimate lookalikes, and 2.4 s median latency (excluding network and database).',
+                'Backed by 700+ automated tests, Playwright end-to-end flows and GitHub Actions CI, and deployed on Vercel with Supabase PostgreSQL.',
+            ],
+            stack: 'Next.js, React, TypeScript, PostgreSQL, Drizzle ORM, Groq LLM, Tailwind CSS',
+            links: [
+                { title: 'Live Demo', url: 'https://scam-shield-ops.vercel.app/' },
+                { title: 'Source Code', url: 'https://github.com/AkiraTomori/ScamShield-Ops' },
+            ],
+        },
+        {
             id: 1,
             title: 'Unihub Workshop',
             desc: 'A workshop management platform with role-based workflows, Redis-based seat reservation, and event-driven workers.',
@@ -51,11 +70,20 @@ const Projects = () => {
 
             <div className="mt-8 grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-6">
                 {myProjects.map((project) => (
-                    <article key={project.id} className="group flex flex-col border border-line rounded-2xl bg-surface p-6 md:p-8 shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-0.5 hover:border-line-hover">
-                        <div className="flex justify-between items-start">
+                    <article key={project.id} className={`${project.highlights ? 'col-span-full ' : ''}group flex flex-col border border-line rounded-2xl bg-surface p-6 md:p-8 shadow-[var(--shadow-soft)] transition-all duration-300 hover:-translate-y-0.5 hover:border-line-hover`}>
+                        <div className="flex flex-wrap justify-between items-start gap-3">
                             <h2 className="m-0 text-ink text-[1.3rem] font-display transition-colors duration-200">{project.title}</h2>
+                            {project.badge && (
+                                <span className="px-3 py-1 bg-soft-tag border border-line rounded-full font-medium text-[0.85rem] text-accent-ink">{project.badge}</span>
+                            )}
                         </div>
+                        {project.period && <p className="mt-2 text-[0.9rem] text-ink-soft">{project.period}</p>}
                         <p className="mt-3 text-ink-soft leading-relaxed flex-grow">{project.desc}</p>
+                        {project.highlights && (
+                            <ul className="mt-4 pl-5 list-disc grid gap-2 text-ink-soft leading-relaxed marker:text-accent-ink">
+                                {project.highlights.map((item) => <li key={item}>{item}</li>)}
+                            </ul>
+                        )}
                         <span className="inline-block mt-6 mb-4 text-[0.8rem] uppercase tracking-[0.1em] text-accent-ink font-semibold">{project.stack}</span>
 
                         <div className="flex flex-wrap gap-3 mt-auto">
