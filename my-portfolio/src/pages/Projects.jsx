@@ -20,6 +20,28 @@ const Projects = () => {
             ],
         },
         {
+            id: 7,
+            title: 'TripMind',
+            badge: 'In progress',
+            period: '06/10/2026 - 08/01/2027 (expected) · Team of three',
+            desc: 'A travel planning web app for individuals and groups. Members build itineraries by hand or with an AI agent, and the backend checks every schedule against budgets, opening hours, travel times and rain forecasts before it is saved. My work so far:',
+            highlights: [
+                'Place discovery: search, filters and place details with maps, photos and opening hours, plus the backend for want-to-go lists and check-ins.',
+                'Travel groups: group budgets, personal spending caps and invitation links, with a 20-member limit that holds under concurrent joins.',
+                'Itinerary validation: per-person cost calculation, feasibility rules and hourly rain forecasts, with safe saves through revision checks, group locks and idempotency keys.',
+                'AI Agent Mode: the agent proposes places and pauses until the user pins, removes and confirms them, then drafts an itinerary that the user reviews and edits before saving.',
+                'Agent runtime: Gemini tool calling with schema checks, a limited number of repair attempts for failed drafts, and live run progress over Server-Sent Events.',
+                'Moments and admin tools: the API for publishing, editing and withdrawing posts, and the admin screens for Agent Mode usage limits.',
+                'AI-assisted development with human-in-the-loop (HITL): I build features with an AI coding agent (Claude Code) from written specs, review, change or reject its output, verify the results, and decide what gets merged.',
+                'Currently working on: a reproducible evaluation command and test set for the agent, to measure and improve how reliably it produces valid plans.',
+            ],
+            stack: 'React, TypeScript, TanStack Query, Tailwind CSS, PostgreSQL, Gemini API, Go',
+            links: [
+                { title: 'Live Demo', url: 'https://tripmind-5bn.pages.dev' },
+                { title: 'Source Code', url: 'https://github.com/phatnguyen975/tripmind' },
+            ],
+        },
+        {
             id: 1,
             title: 'Unihub Workshop',
             desc: 'A workshop management platform with role-based workflows, Redis-based seat reservation, and event-driven workers.',

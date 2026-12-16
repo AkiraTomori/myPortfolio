@@ -30,6 +30,10 @@ const About = () => {
 					<h2 className="m-0 font-display text-[1.5rem] text-ink">Experience Snapshot</h2>
 					<ul className="mt-6 p-0 list-none grid gap-6">
 						<li>
+							<strong className="block text-ink font-semibold">10/2026 - 01/2027 (expected)</strong>
+							<p className="mt-1.5 text-ink-soft leading-relaxed"><strong className="text-ink font-semibold">FullStack Developer</strong> at TripMind.</p>
+						</li>
+						<li>
 							<strong className="block text-ink font-semibold">11/2026 - 12/2026</strong>
 							<p className="mt-1.5 text-ink-soft leading-relaxed"><strong className="text-ink font-semibold">FullStack Developer</strong> at ScamShield Ops.</p>
 						</li>
