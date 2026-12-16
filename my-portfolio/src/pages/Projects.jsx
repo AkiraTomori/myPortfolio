@@ -44,9 +44,20 @@ const Projects = () => {
         {
             id: 1,
             title: 'Unihub Workshop',
-            desc: 'A workshop management platform with role-based workflows, Redis-based seat reservation, and event-driven workers.',
-            stack: 'ReactJS, NodeJS, ExpressJS, PostgreSQL, Redis',
-            link: 'https://github.com/AkiraTomori/unihub_workshop',
+            period: '04/2026 - 05/2026 · Team of two',
+            desc: 'A university workshop platform where students register and pay for limited seats, staff check them in by QR code, and admins manage workshops, rooms and refunds. Problems I worked on:',
+            highlights: [
+                'Overselling under load: an atomic Redis counter reserves each seat before the registration is written, and the seat is released if the database transaction fails.',
+                'Registration spikes: a Redis token bucket, written as a Lua script so each check is atomic, works alongside per-IP limits at the Nginx gateway.',
+                'Reliable notifications: registration and refund events are written to an outbox table in the same transaction, then sent through RabbitMQ to an email worker.',
+                'Slow work off the request path: separate workers import student CSV files in batches with per-row error reports, and summarize uploaded PDFs with Vertex AI, retrying with exponential backoff.',
+                'Refunds: refunding one payment, or every payment of a cancelled workshop, updates payments, registrations and registered counts in a single database transaction.',
+                'Operations: the web app, API, four workers, Redis, RabbitMQ and Nginx run with Docker Compose, with Prometheus metrics available in Grafana.',
+            ],
+            stack: 'React, Node.js, Express, PostgreSQL, Redis, RabbitMQ, Nginx, Docker, Prometheus',
+            links: [
+                { title: 'Source Code', url: 'https://github.com/AkiraTomori/unihub_workshop' },
+            ],
         },
         {
             id: 2,
