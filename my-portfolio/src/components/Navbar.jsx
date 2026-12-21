@@ -1,81 +1,93 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
+import ThemeToggle from './ThemeToggle';
+import { MenuIcon } from './Icons';
 
 const navItems = [
-    { to: '/', label: 'Home' },
-    { to: '/about', label: 'About' },
-    { to: '/projects', label: 'Projects' },
-    { to: '/contact', label: 'Contact' },
+  { to: '/', label: 'Home' },
+  { to: '/about', label: 'About' },
+  { to: '/projects', label: 'Projects' },
+  { to: '/contact', label: 'Contact' },
 ];
 
 const Navbar = () => {
-    const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
-    useEffect(() => {
-        if (!isOpen) return undefined;
-
-        const handleKeyDown = (event) => {
-            if (event.key === 'Escape') setIsOpen(false);
-        };
-        document.addEventListener('keydown', handleKeyDown);
-        return () => document.removeEventListener('keydown', handleKeyDown);
-    }, [isOpen]);
-
-    // The router keeps the scroll position, so start each page from the top.
-    const handleNavigate = () => {
-        setIsOpen(false);
-        window.scrollTo(0, 0);
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setIsOpen(false);
     };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen]);
 
-    return (
-        <header className="sticky top-0 z-50 w-full bg-[#0a0a0a]/80 backdrop-blur-md border-b border-line">
-            <nav className="max-w-[1120px] mx-auto px-5" aria-label="Primary">
-                <div className="h-[80px] flex items-center justify-between">
-                    <Link to="/" onClick={handleNavigate} className="font-display text-[1.15rem] uppercase tracking-wider text-ink hover:text-accent-ink transition-colors duration-200">
-                        Minh Huy Thai
-                    </Link>
+  const close = () => setIsOpen(false);
 
-                    <ul className="hidden md:flex items-center gap-6 text-[0.95rem] font-medium text-ink-soft m-0 p-0">
-                        {navItems.map((item) => (
-                            <li key={item.to}>
-                                <Link to={item.to} onClick={handleNavigate} className="hover:text-accent-ink hover:bg-soft-tag px-3 py-2 rounded-full transition-all duration-300">
-                                    {item.label}
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
+  return (
+    <header className="sticky top-0 z-50 w-full border-b border-line bg-header backdrop-blur-md backdrop-saturate-150">
+      <nav aria-label="Primary" className="relative mx-auto flex h-16 max-w-[1160px] items-center justify-between gap-4 px-5 md:h-[72px] md:px-8">
+        <Link to="/" onClick={close} className="group flex items-center gap-3 rounded-md">
+          <span
+            aria-hidden="true"
+            className="grid h-8 w-8 place-items-center rounded-md border border-line-strong font-mono text-[0.7rem] font-medium tracking-wide text-accent-ink transition-colors duration-200 group-hover:border-accent ocean:border-transparent ocean:bg-[image:var(--btn-primary-bg)] ocean:text-on-accent"
+          >
+            MH
+          </span>
+          <span className="font-display text-[1.1rem] font-semibold tracking-tight text-ink">Minh Huy Thai</span>
+        </Link>
 
-                    <button
-                        type="button"
-                        className="md:hidden -mr-2.5 p-2.5 cursor-pointer text-ink-soft hover:text-accent-ink transition-colors"
-                        aria-label={isOpen ? 'Close menu' : 'Open menu'}
-                        aria-expanded={isOpen}
-                        aria-controls="mobile-menu"
-                        onClick={() => setIsOpen((open) => !open)}
-                    >
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={isOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 6h16M4 12h16m-7 6h7'} />
-                        </svg>
-                    </button>
-                </div>
+        <div className="flex items-center gap-2 md:gap-5">
+          <ul className="m-0 hidden list-none items-center gap-1 p-0 md:flex">
+            {navItems.map((item) => (
+              <li key={item.to}>
+                <NavLink to={item.to} end={item.to === '/'} className="nav-link">
+                  {item.label}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
 
-                <ul id="mobile-menu" hidden={!isOpen} className="md:hidden absolute inset-x-0 top-full m-0 px-5 py-3 list-none bg-bg-primary border-y border-line font-medium">
-                    {navItems.map((item) => (
-                        <li key={item.to}>
-                            <NavLink
-                                to={item.to}
-                                end={item.to === '/'}
-                                onClick={handleNavigate}
-                                className={({ isActive }) => `block px-3 py-3 rounded-xl transition-colors duration-200 hover:text-accent-ink hover:bg-soft-tag ${isActive ? 'text-accent-ink' : 'text-ink-soft'}`}
-                            >
-                                {item.label}
-                            </NavLink>
-                        </li>
-                    ))}
-                </ul>
-            </nav>
-        </header>
-    );
+          <span aria-hidden="true" className="hidden h-6 w-px bg-line md:block" />
+          <ThemeToggle />
+
+          <button
+            type="button"
+            className="-mr-2 grid h-11 w-11 place-items-center rounded-md text-ink-soft transition-colors hover:text-accent-ink md:hidden"
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setIsOpen((open) => !open)}
+          >
+            <MenuIcon open={isOpen} size={22} />
+          </button>
+        </div>
+
+        <ul
+          id="mobile-menu"
+          hidden={!isOpen}
+          className="absolute inset-x-0 top-full m-0 list-none border-b border-line bg-surface px-5 py-3 shadow-[var(--shadow)] md:hidden"
+        >
+          {navItems.map((item) => (
+            <li key={item.to}>
+              <NavLink
+                to={item.to}
+                end={item.to === '/'}
+                onClick={close}
+                className={({ isActive }) =>
+                  `flex items-center justify-between rounded-md px-3 py-3 font-semibold transition-colors duration-200 hover:bg-tag ${
+                    isActive ? 'text-accent-ink' : 'text-ink-soft'
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+  );
 };
 
 export default Navbar;
