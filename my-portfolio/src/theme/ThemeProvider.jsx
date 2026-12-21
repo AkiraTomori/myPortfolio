@@ -3,6 +3,8 @@ import { flushSync } from 'react-dom';
 import { THEME_STORAGE_KEY, ThemeContext } from './themeContext';
 
 const META_COLORS = { editorial: '#F5F7FA', ocean: '#071B33' };
+// Butterfly favicon: blue body on the light theme, white body on the dark theme.
+const FAVICONS = { editorial: '/blue.svg', ocean: '/white.svg' };
 
 // index.html sets data-theme before the first paint, so React only has to read it back.
 const readInitialTheme = () =>
@@ -13,6 +15,7 @@ const applyTheme = (theme) => {
   root.dataset.theme = theme;
   root.style.colorScheme = theme === 'ocean' ? 'dark' : 'light';
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', META_COLORS[theme]);
+  document.querySelector('link[rel="icon"]')?.setAttribute('href', FAVICONS[theme]);
   try {
     localStorage.setItem(THEME_STORAGE_KEY, theme);
   } catch {

@@ -9,7 +9,7 @@
       content="Minh Huy Thai, Software Engineer focused on backend and full-stack development, system architecture, AI-powered applications and DevOps."
     />
     <meta name="theme-color" content="#F5F7FA" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/blue.svg" />
 
     <!-- Apply the saved theme before first paint so there is no flash. -->
     <script>
@@ -23,6 +23,7 @@
         root.style.colorScheme = theme === 'ocean' ? 'dark' : 'light';
         if (theme === 'ocean') {
           document.querySelector('meta[name="theme-color"]').setAttribute('content', '#071B33');
+          document.querySelector('link[rel="icon"]').setAttribute('href', '/white.svg');
         }
       })();
     </script>
