@@ -1,10 +1,38 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="editorial">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Portfolio</title>
+    <title>Minh Huy Thai · Software Engineer</title>
+    <meta
+      name="description"
+      content="Minh Huy Thai, Software Engineer focused on backend and full-stack development, system architecture, AI-powered applications and DevOps."
+    />
+    <meta name="theme-color" content="#F5F7FA" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Apply the saved theme before first paint so there is no flash. -->
+    <script>
+      (function () {
+        var theme = 'editorial';
+        try {
+          if (localStorage.getItem('portfolio-theme') === 'ocean') theme = 'ocean';
+        } catch (e) {}
+        var root = document.documentElement;
+        root.setAttribute('data-theme', theme);
+        root.style.colorScheme = theme === 'ocean' ? 'dark' : 'light';
+        if (theme === 'ocean') {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#071B33');
+        }
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=JetBrains+Mono:wght@500&family=Manrope:wght@400;500;600;700&display=swap"
+    />
   </head>
   <body>
     <div id="root"></div>
