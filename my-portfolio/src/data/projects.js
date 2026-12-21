@@ -109,7 +109,7 @@ export const projects = [
       "Red-teamed another team's AI travel planner with 41 attacks in seven categories and found 4 that broke it, including a spending-cap bypass.",
       'Worked in a human-in-the-loop development process with an AI coding agent (Claude Code): I wrote the specs, reviewed, changed or rejected its output, and verified each change before merge.',
     ],
-    stack: ['React', 'TypeScript', 'TanStack Query', 'Tailwind CSS', 'PostgreSQL', 'Gemini API', 'OpenTelemetry', 'Grafana', 'Go'],
+    stack: ['React', 'TypeScript', 'TanStack Query', 'Tailwind CSS', 'PostgreSQL', 'Gemini API', 'OpenTelemetry', 'Grafana', 'Go', "Groq LLM"],
     links: [
       { label: 'Live demo', url: 'https://tripmind-5bn.pages.dev' },
       { label: 'Source code', url: 'https://github.com/phatnguyen975/tripmind' },
