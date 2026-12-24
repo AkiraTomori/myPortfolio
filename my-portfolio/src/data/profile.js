@@ -77,7 +77,7 @@ export const skillGroups = [
 
 // Project experience, most recent first. Roles and dates as recorded on the original About page.
 export const experience = [
-  { period: '10/2026 – 01/2027 (expected)', role: 'FullStack Developer', slug: 'tripmind' },
+  { period: '10/2026 – 12/2026', role: 'FullStack Developer', slug: 'tripmind' },
   { period: '11/2026 – 12/2026', role: 'FullStack Developer', slug: 'scamshield-ops' },
   { period: '04/2026 – 05/2026', role: 'FullStack Developer', slug: 'unihub-workshop' },
   { period: '03/2026 – 05/2026', role: 'DevOps Engineer', slug: 'devops-yas-pipeline' },
